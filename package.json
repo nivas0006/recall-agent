@@ -1,0 +1,30 @@
+{
+  "name": "recall-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A chat agent with one tool (web search) and a memory that knows what you asked and when.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "predev": "node scripts/preflight.mjs",
+    "dev": "tsx watch --disable-warning=ExperimentalWarning src/index.ts",
+    "start": "tsx --disable-warning=ExperimentalWarning src/index.ts",
+    "test": "tsx --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx --disable-warning=ExperimentalWarning scripts/seed.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.99",
+    "@ai-sdk/google": "^4.0.114",
+    "@ai-sdk/openai": "^4.0.111",
+    "ai": "^7.0.166",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
